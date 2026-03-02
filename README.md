@@ -122,7 +122,22 @@ The core challenge: Claude has full conversation context (files discussed, decis
 - **Light**: Question + file paths + task summary (for quick, self-contained questions)
 - **Heavy**: Full package with file contents, git diff, project conventions (for code review, architecture)
 
-Both external models run in **read-only sandbox mode** for safety — they can read your codebase but cannot modify anything.
+Both external models run in **sandbox mode** for safety:
+- **Codex**: `--sandbox read-only` — cannot write to your filesystem
+- **Gemini**: `--sandbox` with `--yolo` (auto-approve reads) — sandboxed but auto-approves tool calls for non-interactive use
+
+## Security & Privacy
+
+**Context is sent to external services.** When you use this plugin:
+- Context packages (question, file contents, git diffs, conventions) are sent to **OpenAI** (via Codex CLI) and **Google** (via Gemini CLI)
+- Each service processes your data according to their respective terms of service and privacy policies
+- The plugin does not send data anywhere else — it only pipes context to locally-installed CLI tools
+
+**Recommendations:**
+- Do not use on codebases with secrets, credentials, or sensitive data in file contents
+- Use `--keep` to inspect exactly what context was assembled before sending
+- Review `.claude/second-opinion/context-*.md` files to understand what each model received
+- Both CLIs run in sandboxed modes and cannot write to your filesystem
 
 ## Prerequisites
 

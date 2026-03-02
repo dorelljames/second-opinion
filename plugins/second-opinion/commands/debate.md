@@ -1,12 +1,17 @@
 ---
 description: Get adversarial perspectives from Codex and Gemini on a technical decision
-argument-hint: "topic to debate"
-allowed-tools: Bash(*), Read, Grep, Glob, Agent
+argument-hint: "topic to debate" [--keep]
+allowed-tools: Bash(*), Read, Grep, Glob, Agent, AskUserQuestion
 ---
 
 Start an adversarial debate between Codex and Gemini on: **$ARGUMENTS**
 
 Use the **context-assembly** skill to guide context assembly decisions.
+
+## Step 0: Parse Arguments and Check Models
+
+- If `$ARGUMENTS` contains `--keep`, note that files should be preserved and strip `--keep` from the topic text.
+- Check which CLIs are available (`which codex`, `which gemini`). If neither is available, stop and inform the user. If only one is available, use it for one side and produce your own argument for the other side.
 
 ## Step 1: Frame the Debate
 
@@ -106,9 +111,11 @@ Provide a reasoned verdict as the moderator:
 
 ## Step 6: Cleanup
 
-Remove generated files unless `--keep` was passed in arguments:
+If `--keep` was NOT specified, remove the generated files:
 
 ```bash
 rm -f .claude/second-opinion/context-for.md .claude/second-opinion/context-against.md \
       .claude/second-opinion/debate-for.md .claude/second-opinion/debate-against.md
 ```
+
+If `--keep` was specified, tell the user where the files are so they can inspect what context was sent to each side.
