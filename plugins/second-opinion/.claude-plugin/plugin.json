@@ -1,0 +1,13 @@
+{
+  "name": "second-opinion",
+  "version": "0.1.0",
+  "description": "Get second opinions from Codex and Gemini CLI tools with intelligent context sharing",
+  "author": {
+    "name": "dorelljames",
+    "url": "https://github.com/dorelljames"
+  },
+  "homepage": "https://github.com/dorelljames/second-opinion",
+  "repository": "https://github.com/dorelljames/second-opinion",
+  "license": "MIT",
+  "keywords": ["codex", "gemini", "multi-model", "code-review", "second-opinion", "debate"]
+}

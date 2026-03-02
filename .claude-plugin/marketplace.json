@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "second-opinion",
+  "description": "Get second opinions from Codex and Gemini with intelligent context sharing",
+  "owner": {
+    "name": "dorelljames"
+  },
+  "metadata": {
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "second-opinion",
+      "source": "./plugins/second-opinion",
+      "description": "Multi-model code review, Q&A, and adversarial debates using Codex + Gemini CLI tools",
+      "version": "0.1.0",
+      "category": "development"
+    }
+  ]
+}

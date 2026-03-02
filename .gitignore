@@ -1,0 +1,6 @@
+# Context files generated during execution
+.claude/second-opinion/
+
+# OS files
+.DS_Store
+Thumbs.db
