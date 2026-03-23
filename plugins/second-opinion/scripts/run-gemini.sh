@@ -55,12 +55,12 @@ else
   exit 1
 fi
 
-# Run gemini in one-shot mode with sandbox, piping context via stdin.
-# NOTE: Positional prompt conflicts with stdin piping in gemini CLI.
-# The context file is self-contained (has question + instructions), so no extra prompt needed.
+# Run gemini in headless mode with sandbox, piping context via stdin.
+# -p "" enables non-interactive (headless) mode; stdin content becomes the prompt.
 # --sandbox enables filesystem sandboxing, --yolo auto-approves tool calls.
 cd "$CWD"
 if ! cat "$CONTEXT_FILE" | "$GEMINI_BIN" \
+  -p "" \
   --sandbox \
   --yolo \
   -o text \
